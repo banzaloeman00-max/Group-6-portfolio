@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d0c">
+  <title>Filipino Superstitions — The Forbidden Archive</title>
+
+  <!-- Display fonts: eerie typewriter-style headings + readable body text.
+       Internet connection is needed for Google Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Oswald:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #100d0c;
+      --bg-soft: #191311;
+      --panel: #211916;
+      --paper: #e6d8c2;
+      --muted: #a99b89;
+      --red: #9e2924;
+      --red-bright: #c13a31;
+      --line: rgba(230,216,194,.17);
+      --sidebar: 238px;
+      --heading: "Special Elite", "Courier New", serif;
+      --display: "Oswald", Impact, sans-serif;
+      --body: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--paper);
+      font-family: var(--body);
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: 5; pointer-events: none;
+      opacity: .12;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E");
+      mix-blend-mode: screen;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    /* Fixed side navigation */
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; width: var(--sidebar);
+      padding: 30px 22px; z-index: 20;
+      display: flex; flex-direction: column;
+      background: rgba(13,10,9,.96);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; margin-bottom: 54px; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border: 1px solid var(--red); color: var(--red-bright);
+      font-family: var(--heading); font-size: 18px;
+    }
+    .brand-name { font: 14px/1.2 var(--display); letter-spacing: 2px; text-transform: uppercase; }
+    .brand-name small { display: block; color: var(--muted); font: 9px var(--body); letter-spacing: 2px; margin-top: 5px; }
+    .nav-label { color: #75685d; font: 10px var(--display); letter-spacing: 2.5px; margin: 0 0 14px 10px; }
+    .nav-links { display: grid; gap: 7px; }
+    .nav-links a {
+      display: flex; align-items: center; gap: 12px; padding: 10px 11px;
+      color: #a99b89; font-size: 12px; letter-spacing: .4px;
+      border-left: 2px solid transparent; transition: .25s ease;
+    }
+    .nav-links a span { color: #67574d; font: 11px var(--heading); }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--paper); background: rgba(158,41,36,.12);
+      border-left-color: var(--red-bright);
+    }
+    .nav-links a.active span { color: var(--red-bright); }
+    .sidebar-bottom { margin-top: auto; color: #74675d; font-size: 10px; line-height: 1.7; }
+    .sidebar-bottom b { display: block; color: var(--red-bright); font: 11px var(--display); letter-spacing: 1.5px; }
+
+    main { margin-left: var(--sidebar); }
+    section { position: relative; padding: 110px clamp(26px, 7vw, 112px); border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--red-bright); font: 11px var(--display); letter-spacing: 3px; text-transform: uppercase; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1,h2,h3 { font-weight: 400; }
+    h1 { font: clamp(48px, 8vw, 108px)/.98 var(--heading); letter-spacing: -3px; text-transform: uppercase; }
+    h2 { font: clamp(34px, 5vw, 58px)/1.08 var(--heading); text-transform: uppercase; margin: 16px 0 25px; }
+    h3 { font: 23px/1.2 var(--display); letter-spacing: .5px; }
+    .lead { max-width: 720px; color: #c8b9a4; font-size: 16px; }
+    .section-intro { max-width: 760px; color: var(--muted); }
+
+    /* Hero atmosphere: video is optional; animated fog remains as fallback. */
+    .hero {
+      min-height: 100vh; display: flex; align-items: flex-end; overflow: hidden;
+      padding-top: 130px; padding-bottom: 85px;
+      background:
+        radial-gradient(ellipse at 72% 42%, rgba(117,35,28,.24), transparent 34%),
+        linear-gradient(90deg, rgba(12,9,8,.96) 0%, rgba(12,9,8,.72) 55%, rgba(12,9,8,.35) 100%),
+        linear-gradient(0deg, #100d0c 0%, transparent 40%),
+        url("assets/images/hero-fallback.jpg") center/cover,
+        #17100e;
+    }
+    .hero-video, .ambient-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0; opacity: .35; filter: grayscale(65%) sepia(20%) contrast(1.1);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, rgba(10,8,7,.92), rgba(10,8,7,.32)), linear-gradient(0deg, var(--bg), transparent 45%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 900px; }
+    .hero h1 { max-width: 900px; margin: 22px 0; text-shadow: 0 5px 35px #000; }
+    .hero h1 em { color: var(--red-bright); font-style: normal; }
+    .hero .lead { max-width: 600px; }
+    .hero-meta { display: flex; align-items: center; gap: 18px; margin-top: 42px; color: #a99b89; font: 11px var(--display); letter-spacing: 2px; text-transform: uppercase; }
+    .hero-meta::before { content: ""; width: 42px; height: 1px; background: var(--red-bright); }
+    .scroll-cue { position: absolute; right: 6%; bottom: 54px; z-index: 3; color: #a99b89; writing-mode: vertical-rl; font: 10px var(--display); letter-spacing: 3px; }
+    .scroll-cue::after { content: ""; display: inline-block; width: 1px; height: 45px; margin: 12px auto 0; background: var(--red-bright); }
+
+    .content-wrap { max-width: 1040px; }
+    .number { color: var(--red-bright); font: 12px var(--display); letter-spacing: 3px; }
+    .intro-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 55px; align-items: start; }
+    .quote-panel {
+      padding: 28px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(158,41,36,.13), rgba(255,255,255,.015));
+      position: relative;
+    }
+    .quote-panel::before { content: "“"; color: var(--red-bright); font: 72px var(--heading); line-height: .7; }
+    .quote-panel p { color: #c6b7a4; font: 18px/1.55 var(--heading); }
+    .quote-panel small { color: #85776a; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    .belief-list { display: grid; gap: 25px; margin-top: 55px; }
+    .belief-card {
+      display: grid; grid-template-columns: minmax(210px, .72fr) 1.28fr;
+      min-height: 260px; border: 1px solid var(--line); background: rgba(255,255,255,.025);
+      overflow: hidden; transition: border-color .3s, transform .3s;
+    }
+    .belief-card:hover { border-color: rgba(193,58,49,.65); transform: translateY(-3px); }
+    .belief-visual {
+      position: relative; min-height: 230px; overflow: hidden; background:
+        radial-gradient(circle at 50% 50%, rgba(158,41,36,.38), transparent 55%),
+        linear-gradient(145deg, #39201b, #0c0908);
+    }
+    .belief-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.55), transparent); }
+    .belief-visual video { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; opacity: .72; filter: grayscale(50%) sepia(25%); }
+    .visual-label { position: absolute; z-index: 2; left: 18px; bottom: 14px; color: #eee0cb; font: 10px var(--display); letter-spacing: 2px; }
+    .belief-copy { padding: 27px 30px; }
+    .belief-copy h3 { color: var(--paper); margin: 7px 0 14px; }
+    .belief-copy p { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+    .belief-copy .meaning { padding-top: 13px; border-top: 1px solid var(--line); color: #c9b9a4; }
+    .meaning b { color: var(--red-bright); font: 11px var(--display); letter-spacing: 1.5px; text-transform: uppercase; }
+
+    .dark-band { background: #15100e; }
+    .text-panel { max-width: 850px; color: #c4b5a1; font-size: 15px; }
+    .text-panel p { margin-bottom: 20px; }
+    .law-list { display: grid; gap: 18px; margin-top: 35px; }
+    .law-item { border-left: 2px solid var(--red); padding: 8px 0 8px 23px; }
+    .law-item h3 { font-size: 20px; margin-bottom: 8px; }
+    .law-item p { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .closing {
+      min-height: 70vh; display: flex; align-items: center;
+      background: radial-gradient(ellipse at 80% 50%, rgba(158,41,36,.16), transparent 42%), #100d0c;
+    }
+    .closing .text-panel { font-size: 16px; }
+    .closing-mark { margin-top: 50px; color: var(--red-bright); font: 12px var(--display); letter-spacing: 4px; }
+    footer { margin-left: var(--sidebar); padding: 26px 7vw; color: #786b60; font-size: 10px; letter-spacing: 1px; display: flex; justify-content: space-between; gap: 20px; }
+
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 850px) {
+      :root { --sidebar: 0px; }
+      .sidebar { inset: 0 0 auto 0; width: 100%; height: auto; padding: 12px 17px; flex-direction: row; align-items: center; justify-content: space-between; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand { margin: 0; }
+      .brand-mark { width: 30px; height: 30px; }
+      .brand-name { font-size: 12px; }
+      .sidebar .nav-label, .sidebar-bottom { display: none; }
+      .nav-links { display: flex; gap: 2px; overflow-x: auto; max-width: 65vw; }
+      .nav-links a { white-space: nowrap; padding: 8px; font-size: 10px; border-left: 0; border-bottom: 2px solid transparent; }
+      .nav-links a span { display: none; }
+      .nav-links a.active { border-bottom-color: var(--red-bright); }
+      main { margin-left: 0; }
+      section { padding: 100px 26px 80px; }
+      .hero { min-height: 90vh; padding-top: 145px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+      .belief-card { grid-template-columns: 1fr; }
+      .belief-visual { min-height: 210px; }
+      footer { margin-left: 0; }
+    }
+    @media (max-width: 480px) {
+      .brand-name small { display: none; }
+      .brand-name { max-width: 95px; }
+      .nav-links { max-width: calc(100vw - 150px); }
+      .nav-links a { font-size: 9px; }
+      h1 { letter-spacing: -1.5px; }
+      .hero-meta { font-size: 9px; }
+      .belief-copy { padding: 22px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#home" aria-label="The Forbidden Archive home">
+      <span class="brand-mark">F</span>
+      <span class="brand-name">The Forbidden Archive<small>Philippine beliefs</small></span>
+    </a>
+    <div>
+      <p class="nav-label">THE ARCHIVE</p>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="#home"><span>00</span> Home</a>
+        <a href="#introduction"><span>01</span> Introduction</a>
+        <a href="#anthropology"><span>02</span> Anthropology</a>
+        <a href="#sociology"><span>03</span> Sociology</a>
+        <a href="#politics"><span>04</span> Politics</a>
+        <a href="#reflection"><span>05</span> Reflection</a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom"><b>ENTER WITH CURIOSITY</b>Traditions, beliefs, and stories passed through generations.</div>
+  </aside>
+
+  <main>
+    <section class="hero" id="home">
+      <!-- Add your own looping video at assets/videos/intro-loop.mp4 -->
+      <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero-fallback.jpg">
+        <source src="assets/videos/intro-loop.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content fade-up">
+        <div class="eyebrow">A digital folklore collection · Philippines</div>
+        <h1>Filipino<br><em>Superstitions</em></h1>
+        <p class="lead">A closer look at the beliefs, traditions, and mysterious practices that continue to live in Filipino everyday life.</p>
+        <div class="hero-meta">Folklore · Culture · Belief</div>
+      </div>
+      <div class="scroll-cue">SCROLL TO EXPLORE</div>
+    </section>
+
+    <section id="introduction">
+      <div class="content-wrap fade-up">
+        <div class="number">I. INTRODUCTION</div>
+        <h2>Understanding Filipino<br>Superstitions in Everyday Life</h2>
+        <div class="intro-grid">
+          <div class="text-panel">
+            <p>Filipino superstitions, also known as <em>pamahiin</em>, are everyday traditions and folk beliefs passed down from one generation to another. They are called superstitions because their beliefs and practices are based on luck, magic, and the supernatural, rather than logic or scientific proof (Superstition, 2026).</p>
+            <p>Many Filipinos follow these beliefs because they have been taught for a long time by their grandparents, parents, and other members of their community. These beliefs are often associated with luck, bad omens, spirits, and day-to-day experiences. Some situations where they can be observed include getting married, attending a funeral, or making important decisions.</p>
+            <p>These superstitions are important in Philippine culture and society today because they reflect the country’s history, traditions, and cultural identity.</p>
+            <p>Despite the rise of modern technology that challenges how people traditionally view the world, some beliefs still influence everyday practices. Studying these beliefs helps us understand how traditions are preserved and passed down through generations.</p>
+          </div>
+          <aside class="quote-panel">
+            <p>Some beliefs are not written in books. They survive through stories, reminders, and the habits of everyday life.</p>
+            <small>Notes from the archive</small>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="anthropology" class="dark-band">
+      <div class="content-wrap fade-up">
+        <div class="number">II. ANTHROPOLOGICAL LENS</div>
+        <h2>Meaning, Values, and<br>Historical Importance</h2>
+        <p class="section-intro">Some Filipino superstitions and the cultural meanings connected to them:</p>
+
+        <div class="belief-list">
+          <article class="belief-card">
+            <div class="belief-visual">
+              <!-- Optional loop video: assets/videos/sweeping-night.mp4 -->
+              <video autoplay muted loop playsinline><source src="assets/videos/sweeping-night.mp4" type="video/mp4"></video>
+              <span class="visual-label">BELIEF 01 · HOUSEHOLD</span>
+            </div>
+            <div class="belief-copy">
+              <div class="eyebrow">01 / Pamahiin</div>
+              <h3>“Sweeping the floor at night brings you bad luck.”</h3>
+              <p>This superstition is applicable every day and is highly discouraged by Filipino beliefs, as it is thought to sweep away good fortune and bring bad luck to the household.</p>
+              <p class="meaning"><b>Cultural meaning</b><br>This belief reflects the traditional connection between cleanliness and prosperity. It also shows how superstitions can influence ordinary household routines. Because of this belief, many Filipinos, particularly the older generations, tend to sweep and clean their houses first thing in the morning and ensure that every chore is done before night falls.</p>
+            </div>
+          </article>
+
+          <article class="belief-card">
+            <div class="belief-visual">
+              <!-- Optional loop video: assets/videos/pancit-celebration.mp4 -->
+              <video autoplay muted loop playsinline><source src="assets/videos/pancit-celebration.mp4" type="video/mp4"></video>
+              <span class="visual-label">BELIEF 02 · FOOD & CELEBRATION</span>
+            </div>
+            <div class="belief-copy">
+              <div class="eyebrow">02 / Pamahiin</div>
+              <h3>“Eating pancit gives you a long life.”</h3>
+              <p>Pancit is one of the most common dishes served by Filipinos during celebrations and family milestones. The noodles’ long strands are believed to bring long life, good health, and good fortune. For instance, pancit is often prepared during birthday celebrations because it is thought to bring long life to the celebrant.</p>
+              <p class="meaning"><b>Cultural meaning</b><br>This belief shows how encompassing Filipino culture is, because beliefs go beyond the practice of activities to include the way food is symbolized or thought to have meaning.</p>
+            </div>
+          </article>
+
+          <article class="belief-card">
+            <div class="belief-visual">
+              <!-- Optional loop video: assets/videos/itchy-palm.mp4 -->
+              <video autoplay muted loop playsinline><source src="assets/videos/itchy-palm.mp4" type="video/mp4"></video>
+              <span class="visual-label">BELIEF 03 · LUCK & MONEY</span>
+            </div>
+            <div class="belief-copy">
+              <div class="eyebrow">03 / Pamahiin</div>
+              <h3>“An itchy palm means that you’re about to gain or lose money.”</h3>
+              <p>Whether you gain or lose money depends on which palm is itching. Some believe that gaining money is associated with the left palm, while losing it is associated with the right palm. Others interchange the two. Regardless of which palm is itching, the act is thought to be associated with fortune.</p>
+              <p class="meaning"><b>Cultural meaning</b><br>This superstition reflects the Filipinos’ desire for financial stability and good fortune, as they tend to associate certain signs with prosperity.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sociology">
+      <div class="content-wrap fade-up">
+        <div class="number">III. SOCIOLOGICAL LENS</div>
+        <h2>How Different Groups<br>Experience These Beliefs</h2>
+        <div class="text-panel">
+          <p>Age plays a big role because older generations, especially grandparents, are more likely to follow these beliefs and pass them down to younger family members. For example, some grandparents remind their children and grandchildren not to cut their nails at night, allow someone to step over them, let visitors wash the dishes, or sweep in the afternoon.</p>
+          <p>On the other hand, younger generations may know these superstitions but do not always follow them. Family and peer groups also affect how these beliefs are passed down to the younger generation. Children usually learn superstitions from their parents, grandparents, and relatives. These beliefs continue through family members by sharing stories and experiences with one another.</p>
+          <p>Their stories show how these beliefs are experienced differently depending on family background, location, and generation. Overall, these factors shape how Filipinos understand and participate in superstitions. Even if not everyone believes in them, many still respect these traditions because they are part of Filipino culture and family history.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="politics" class="dark-band">
+      <div class="content-wrap fade-up">
+        <div class="number">IV. POLITICAL SCIENCE LENS</div>
+        <h2>The Role of Government<br>in Shaping Filipino Culture</h2>
+        <p class="section-intro">Government policies can help protect cultural heritage and the traditions that communities pass on.</p>
+        <div class="law-list">
+          <article class="law-item">
+            <h3>Republic Act No. 10066</h3>
+            <div class="eyebrow">National Cultural Heritage Act of 2009</div>
+            <p>This law is formed to protect and preserve the historical, artistic, and cultural heritage of the Philippines (BATASnatin Lexitary, n.d.). It aims to conserve the culture’s tangible and intangible aspects, such as oral traditions and expressions that people might have forgotten, and ensure that our national identity is passed down to future generations.</p>
+          </article>
+          <article class="law-item">
+            <h3>Republic Act No. 8371</h3>
+            <div class="eyebrow">Indigenous Peoples’ Rights Act of 1997</div>
+            <p>This Act aims to recognize, protect, and promote the rights of Indigenous Cultural Communities and Indigenous Peoples. It also establishes the National Commission on Indigenous Peoples (NCIP) to implement and support the protection of their rights, with funding provided for its programs and activities.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reflection" class="closing">
+      <div class="content-wrap fade-up">
+        <div class="number">V. SYNTHESIS &amp; REFLECTION</div>
+        <h2>More Than<br>Good or Bad Luck</h2>
+        <div class="text-panel">
+          <p>Filipino culture continues to exist with the help of social structures and politics. Through this, we learn that culture is not just a personal belief but a shared belief within a community. By analyzing the issue through different lenses, we understand how each contributes to preserving our culture and traditions.</p>
+          <p>Through anthropology, we understand the cultural meanings behind each belief or superstition. Through sociology, we look at how these beliefs are passed down from one generation to another through relatives and communities. Lastly, through the lens of politics, we understand the role of laws in ensuring and preserving our cultural heritage for future generations.</p>
+          <p>Through this activity, we realized that superstitions and beliefs are not just about good omens and bad luck, but rather a reflection of a country’s culture, traditions, and values that have been passed down by older generations. As the younger generation, we have the responsibility to continue to understand and preserve these traditions.</p>
+        </div>
+        <div class="closing-mark">THE ARCHIVE REMAINS OPEN.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>THE FORBIDDEN ARCHIVE · FILIPINO SUPERSTITIONS</span>
+    <span>AN EDUCATIONAL CULTURAL COLLECTION</span>
+  </footer>
+
+  <script>
+    // Fade-in elements as they enter the screen.
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".fade-up").forEach(el => revealObserver.observe(el));
+
+    // Highlight the matching sidebar link while scrolling.
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // If a local video file is missing, hide the empty video element and keep
+    // the animated/colorful CSS background visible.
+    document.querySelectorAll("video").forEach(video => {
+      video.addEventListener("error", () => { video.style.display = "none"; });
+    });
+  </script>
+</body>
+</html>
