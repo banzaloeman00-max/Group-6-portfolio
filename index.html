@@ -57,6 +57,7 @@
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
 
+    /* SIDEBAR */
     .sidebar {
       position: fixed;
       inset: 0 auto 0 0;
@@ -109,7 +110,10 @@
       margin: 0 0 14px 10px;
     }
 
-    .nav-links { display: grid; gap: 7px; }
+    .nav-links {
+      display: grid;
+      gap: 7px;
+    }
 
     .nav-links a {
       display: flex;
@@ -135,7 +139,9 @@
       border-left-color: var(--red-bright);
     }
 
-    .nav-links a.active span { color: var(--red-bright); }
+    .nav-links a.active span {
+      color: var(--red-bright);
+    }
 
     .sidebar-bottom {
       margin-top: auto;
@@ -197,6 +203,7 @@
       color: var(--muted);
     }
 
+    /* HERO */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -229,7 +236,9 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      background: linear-gradient(90deg, rgba(10,8,7,.92), rgba(10,8,7,.32)), linear-gradient(0deg, var(--bg), transparent 45%);
+      background:
+        linear-gradient(90deg, rgba(10,8,7,.92), rgba(10,8,7,.32)),
+        linear-gradient(0deg, var(--bg), transparent 45%);
     }
 
     .hero-content {
@@ -297,6 +306,7 @@
       letter-spacing: 3px;
     }
 
+    /* INTRODUCTION */
     .intro-grid {
       display: grid;
       grid-template-columns: 1.3fr .7fr;
@@ -330,6 +340,7 @@
       text-transform: uppercase;
     }
 
+    /* BELIEF CARDS */
     .belief-list {
       display: grid;
       gap: 25px;
@@ -368,7 +379,6 @@
       pointer-events: none;
     }
 
-    /* UPDATED: IMAGE STYLE */
     .belief-visual img {
       position: absolute;
       width: 100%;
@@ -422,6 +432,7 @@
 
     .dark-band { background: #15100e; }
 
+    /* TEXT SECTIONS */
     .text-panel {
       max-width: 850px;
       color: #c4b5a1;
@@ -430,6 +441,7 @@
 
     .text-panel p { margin-bottom: 20px; }
 
+    /* POLITICAL SCIENCE */
     .law-list {
       display: grid;
       gap: 18px;
@@ -452,11 +464,14 @@
       margin: 0;
     }
 
+    /* REFLECTION */
     .closing {
       min-height: 70vh;
       display: flex;
       align-items: center;
-      background: radial-gradient(ellipse at 80% 50%, rgba(158,41,36,.16), transparent 42%), #100d0c;
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(158,41,36,.16), transparent 42%),
+        #100d0c;
     }
 
     .closing .text-panel { font-size: 16px; }
@@ -468,6 +483,39 @@
       letter-spacing: 4px;
     }
 
+    /* REFERENCES */
+    .references-section {
+      background: #100d0c;
+    }
+
+    .references-list {
+      display: grid;
+      gap: 22px;
+      margin-top: 40px;
+      max-width: 850px;
+    }
+
+    .reference-item {
+      padding: 20px 23px;
+      border-left: 2px solid var(--red);
+      background: rgba(255,255,255,.025);
+      color: #c4b5a1;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .reference-item p { margin: 0; }
+
+    .reference-item a {
+      display: inline;
+      color: var(--red-bright);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .reference-item a:hover { color: var(--paper); }
+
+    /* FOOTER */
     footer {
       margin-left: var(--sidebar);
       padding: 26px 7vw;
@@ -479,6 +527,7 @@
       gap: 20px;
     }
 
+    /* FADE ANIMATION */
     .fade-up {
       opacity: 0;
       transform: translateY(24px);
@@ -490,6 +539,7 @@
       transform: translateY(0);
     }
 
+    /* RESPONSIVE */
     @media (max-width: 850px) {
       :root { --sidebar: 0px; }
 
@@ -508,7 +558,9 @@
       .brand { margin: 0; }
       .brand-mark { width: 30px; height: 30px; }
       .brand-name { font-size: 12px; }
-      .sidebar .nav-label, .sidebar-bottom { display: none; }
+
+      .sidebar .nav-label,
+      .sidebar-bottom { display: none; }
 
       .nav-links {
         display: flex;
@@ -526,11 +578,25 @@
       }
 
       .nav-links a span { display: none; }
-      .nav-links a.active { border-bottom-color: var(--red-bright); }
+
+      .nav-links a.active {
+        border-bottom-color: var(--red-bright);
+      }
+
       main { margin-left: 0; }
+
       section { padding: 100px 26px 80px; }
-      .hero { min-height: 90vh; padding-top: 145px; }
-      .intro-grid { grid-template-columns: 1fr; gap: 28px; }
+
+      .hero {
+        min-height: 90vh;
+        padding-top: 145px;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
       .belief-card { grid-template-columns: 1fr; }
       .belief-visual { min-height: 210px; }
       footer { margin-left: 0; }
@@ -549,6 +615,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+
       *, *::before, *::after {
         transition-duration: .01ms !important;
         animation-duration: .01ms !important;
@@ -558,14 +625,20 @@
 </head>
 
 <body>
+
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <a class="brand" href="#home" aria-label="The Forbidden Archive home">
       <span class="brand-mark">F</span>
-      <span class="brand-name">The Forbidden Archive<small>Philippine beliefs</small></span>
+      <span class="brand-name">
+        The Forbidden Archive
+        <small>Philippine beliefs</small>
+      </span>
     </a>
 
     <div>
       <p class="nav-label">THE ARCHIVE</p>
+
       <nav class="nav-links" aria-label="Main navigation">
         <a class="active" href="#home"><span>00</span> Home</a>
         <a href="#introduction"><span>01</span> Introduction</a>
@@ -573,6 +646,7 @@
         <a href="#sociology"><span>03</span> Sociology</a>
         <a href="#politics"><span>04</span> Politics</a>
         <a href="#reflection"><span>05</span> Reflection</a>
+        <a href="#references"><span>06</span> References</a>
       </nav>
     </div>
 
@@ -583,6 +657,8 @@
   </aside>
 
   <main>
+
+    <!-- HOME -->
     <section class="hero" id="home">
       <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero-fallback.jpg">
         <source src="assets/videos/intro-loop.mp4" type="video/mp4">
@@ -591,42 +667,80 @@
       <div class="hero-content fade-up">
         <div class="eyebrow">A digital folklore collection · Philippines</div>
         <h1>Filipino<br><em>Superstitions</em></h1>
-        <p class="lead">A closer look at the beliefs, traditions, and mysterious practices that continue to live in Filipino everyday life.</p>
+        <p class="lead">
+          A closer look at the beliefs, traditions, and mysterious practices
+          that continue to live in Filipino everyday life.
+        </p>
         <div class="hero-meta">Folklore · Culture · Belief</div>
       </div>
 
       <div class="scroll-cue">SCROLL TO EXPLORE</div>
     </section>
 
+    <!-- INTRODUCTION -->
     <section id="introduction">
       <div class="content-wrap fade-up">
         <div class="number">I. INTRODUCTION</div>
+
         <h2>Understanding Filipino<br>Superstitions in Everyday Life</h2>
 
         <div class="intro-grid">
           <div class="text-panel">
-            <p>Filipino superstitions, also known as <em>pamahiin</em>, are everyday traditions and folk beliefs passed down from one generation to another. They are called superstitions because their beliefs and practices are based on luck, magic, and the supernatural, rather than logic or scientific proof (Superstition, 2026).</p>
+            <p>
+              Filipino superstitions, also known as <em>pamahiin</em>, are
+              everyday traditions and folk beliefs passed down from one
+              generation to another. They are called superstitions because
+              their beliefs and practices are based on luck, magic, and the
+              supernatural, rather than logic or scientific proof
+              (Superstition, 2026).
+            </p>
 
-            <p>Many Filipinos follow these beliefs because they have been taught for a long time by their grandparents, parents, and other members of their community. These beliefs are often associated with luck, bad omens, spirits, and day-to-day experiences. Some situations where they can be observed include getting married, attending a funeral, or making important decisions.</p>
+            <p>
+              Many Filipinos follow these beliefs because they have been
+              taught for a long time by their grandparents, parents, and
+              other members of their community. These beliefs are often
+              associated with luck, bad omens, spirits, and day-to-day
+              experiences. Some situations where they can be observed
+              include getting married, attending a funeral, or making
+              important decisions.
+            </p>
 
-            <p>These superstitions are important in Philippine culture and society today because they reflect the country’s history, traditions, and cultural identity.</p>
+            <p>
+              These superstitions are important in Philippine culture and
+              society today because they reflect the country’s history,
+              traditions, and cultural identity.
+            </p>
 
-            <p>Despite the rise of modern technology that challenges how people traditionally view the world, some beliefs still influence everyday practices. Studying these beliefs helps us understand how traditions are preserved and passed down through generations.</p>
+            <p>
+              Despite the rise of modern technology that challenges how
+              people traditionally view the world, some beliefs still
+              influence everyday practices. Studying these beliefs helps
+              us understand how traditions are preserved and passed down
+              through generations.
+            </p>
           </div>
 
           <aside class="quote-panel">
-            <p>Some beliefs are not written in books. They survive through stories, reminders, and the habits of everyday life.</p>
+            <p>
+              Some beliefs are not written in books. They survive through
+              stories, reminders, and the habits of everyday life.
+            </p>
             <small>Notes from the archive</small>
           </aside>
         </div>
       </div>
     </section>
 
+    <!-- ANTHROPOLOGY -->
     <section id="anthropology" class="dark-band">
       <div class="content-wrap fade-up">
         <div class="number">II. ANTHROPOLOGICAL LENS</div>
+
         <h2>Meaning, Values, and<br>Historical Importance</h2>
-        <p class="section-intro">Some Filipino superstitions and the cultural meanings connected to them:</p>
+
+        <p class="section-intro">
+          Some Filipino superstitions and the cultural meanings connected to them:
+        </p>
 
         <div class="belief-list">
 
@@ -639,11 +753,24 @@
 
             <div class="belief-copy">
               <div class="eyebrow">01 / Pamahiin</div>
+
               <h3>“Sweeping the floor at night brings you bad luck.”</h3>
 
-              <p>This superstition is applicable every day and is highly discouraged by Filipino beliefs, as it is thought to sweep away good fortune and bring bad luck to the household.</p>
+              <p>
+                This superstition is applicable every day and is highly
+                discouraged by Filipino beliefs, as it is thought to sweep
+                away good fortune and bring bad luck to the household.
+              </p>
 
-              <p class="meaning"><b>Cultural meaning</b><br>This belief reflects the traditional connection between cleanliness and prosperity. It also shows how superstitions can influence ordinary household routines. Because of this belief, many Filipinos, particularly the older generations, tend to sweep and clean their houses first thing in the morning and ensure that every chore is done before night falls.</p>
+              <p class="meaning">
+                <b>Cultural meaning</b><br>
+                This belief reflects the traditional connection between
+                cleanliness and prosperity. It also shows how superstitions
+                can influence ordinary household routines. Because of this
+                belief, many Filipinos, particularly the older generations,
+                tend to sweep and clean their houses first thing in the
+                morning and ensure that every chore is done before night falls.
+              </p>
             </div>
           </article>
 
@@ -656,11 +783,24 @@
 
             <div class="belief-copy">
               <div class="eyebrow">02 / Pamahiin</div>
+
               <h3>“Eating pancit gives you a long life.”</h3>
 
-              <p>Pancit is one of the most common dishes served by Filipinos during celebrations and family milestones. The noodles’ long strands are believed to bring long life, good health, and good fortune. For instance, pancit is often prepared during birthday celebrations because it is thought to bring long life to the celebrant.</p>
+              <p>
+                Pancit is one of the most common dishes served by Filipinos
+                during celebrations and family milestones. The noodles’
+                long strands are believed to bring long life, good health,
+                and good fortune. For instance, pancit is often prepared
+                during birthday celebrations because it is thought to bring
+                long life to the celebrant.
+              </p>
 
-              <p class="meaning"><b>Cultural meaning</b><br>This belief shows how encompassing Filipino culture is, because beliefs go beyond the practice of activities to include the way food is symbolized or thought to have meaning.</p>
+              <p class="meaning">
+                <b>Cultural meaning</b><br>
+                This belief shows how encompassing Filipino culture is,
+                because beliefs go beyond the practice of activities to
+                include the way food is symbolized or thought to have meaning.
+              </p>
             </div>
           </article>
 
@@ -673,11 +813,24 @@
 
             <div class="belief-copy">
               <div class="eyebrow">03 / Pamahiin</div>
+
               <h3>“An itchy palm means that you’re about to gain or lose money.”</h3>
 
-              <p>Whether you gain or lose money depends on which palm is itching. Some believe that gaining money is associated with the left palm, while losing it is associated with the right palm. Others interchange the two. Regardless of which palm is itching, the act is thought to be associated with fortune.</p>
+              <p>
+                Whether you gain or lose money depends on which palm is
+                itching. Some believe that gaining money is associated
+                with the left palm, while losing it is associated with
+                the right palm. Others interchange the two. Regardless
+                of which palm is itching, the act is thought to be
+                associated with fortune.
+              </p>
 
-              <p class="meaning"><b>Cultural meaning</b><br>This superstition reflects the Filipinos’ desire for financial stability and good fortune, as they tend to associate certain signs with prosperity.</p>
+              <p class="meaning">
+                <b>Cultural meaning</b><br>
+                This superstition reflects the Filipinos’ desire for
+                financial stability and good fortune, as they tend to
+                associate certain signs with prosperity.
+              </p>
             </div>
           </article>
 
@@ -685,61 +838,215 @@
       </div>
     </section>
 
+    <!-- SOCIOLOGY -->
     <section id="sociology">
       <div class="content-wrap fade-up">
         <div class="number">III. SOCIOLOGICAL LENS</div>
+
         <h2>How Different Groups<br>Experience These Beliefs</h2>
 
         <div class="text-panel">
-          <p>Age plays a big role because older generations, especially grandparents, are more likely to follow these beliefs and pass them down to younger family members. For example, some grandparents remind their children and grandchildren not to cut their nails at night, allow someone to step over them, let visitors wash the dishes, or sweep in the afternoon.</p>
+          <p>
+            Age plays a big role because older generations, especially
+            grandparents, are more likely to follow these beliefs and
+            pass them down to younger family members. For example,
+            some grandparents remind their children and grandchildren
+            not to cut their nails at night, allow someone to step over
+            them, let visitors wash the dishes, or sweep in the afternoon.
+          </p>
 
-          <p>On the other hand, younger generations may know these superstitions but do not always follow them. Family and peer groups also affect how these beliefs are passed down to the younger generation. Children usually learn superstitions from their parents, grandparents, and relatives. These beliefs continue through family members by sharing stories and experiences with one another.</p>
+          <p>
+            On the other hand, younger generations may know these
+            superstitions but do not always follow them. Family and
+            peer groups also affect how these beliefs are passed down
+            to the younger generation. Children usually learn
+            superstitions from their parents, grandparents, and relatives.
+            These beliefs continue through family members by sharing
+            stories and experiences with one another.
+          </p>
 
-          <p>Their stories show how these beliefs are experienced differently depending on family background, location, and generation. Overall, these factors shape how Filipinos understand and participate in superstitions. Even if not everyone believes in them, many still respect these traditions because they are part of Filipino culture and family history.</p>
+          <p>
+            Their stories show how these beliefs are experienced
+            differently depending on family background, location,
+            and generation. Overall, these factors shape how Filipinos
+            understand and participate in superstitions. Even if not
+            everyone believes in them, many still respect these
+            traditions because they are part of Filipino culture
+            and family history.
+          </p>
         </div>
       </div>
     </section>
 
+    <!-- POLITICAL SCIENCE -->
     <section id="politics" class="dark-band">
       <div class="content-wrap fade-up">
         <div class="number">IV. POLITICAL SCIENCE LENS</div>
+
         <h2>The Role of Government<br>in Shaping Filipino Culture</h2>
-        <p class="section-intro">Government policies can help protect cultural heritage and the traditions that communities pass on.</p>
+
+        <p class="section-intro">
+          Government policies can help protect cultural heritage
+          and the traditions that communities pass on.
+        </p>
 
         <div class="law-list">
+
           <article class="law-item">
             <h3>Republic Act No. 10066</h3>
+
             <div class="eyebrow">National Cultural Heritage Act of 2009</div>
-            <p>This law is formed to protect and preserve the historical, artistic, and cultural heritage of the Philippines (BATASnatin Lexitary, n.d.). It aims to conserve the culture’s tangible and intangible aspects, such as oral traditions and expressions that people might have forgotten, and ensure that our national identity is passed down to future generations.</p>
+
+            <p>
+              This law is formed to protect and preserve the historical,
+              artistic, and cultural heritage of the Philippines
+              (BATASnatin Lexitary, n.d.). It aims to conserve the
+              culture’s tangible and intangible aspects, such as oral
+              traditions and expressions that people might have forgotten,
+              and ensure that our national identity is passed down to
+              future generations.
+            </p>
           </article>
 
           <article class="law-item">
             <h3>Republic Act No. 8371</h3>
+
             <div class="eyebrow">Indigenous Peoples’ Rights Act of 1997</div>
-            <p>This Act aims to recognize, protect, and promote the rights of Indigenous Cultural Communities and Indigenous Peoples. It also establishes the National Commission on Indigenous Peoples (NCIP) to implement and support the protection of their rights, with funding provided for its programs and activities.</p>
+
+            <p>
+              This Act aims to recognize, protect, and promote the rights
+              of Indigenous Cultural Communities and Indigenous Peoples.
+              It also establishes the National Commission on Indigenous
+              Peoples (NCIP) to implement and support the protection of
+              their rights, with funding provided for its programs
+              and activities.
+            </p>
           </article>
+
         </div>
       </div>
     </section>
 
+    <!-- REFLECTION -->
     <section id="reflection" class="closing">
       <div class="content-wrap fade-up">
         <div class="number">V. SYNTHESIS &amp; REFLECTION</div>
+
         <h2>More Than<br>Good or Bad Luck</h2>
 
         <div class="text-panel">
-          <p>Filipino culture continues to exist with the help of social structures and politics. Through this, we learn that culture is not just a personal belief but a shared belief within a community. By analyzing the issue through different lenses, we understand how each contributes to preserving our culture and traditions.</p>
+          <p>
+            Filipino culture continues to exist with the help of social
+            structures and politics. Through this, we learn that culture
+            is not just a personal belief but a shared belief within a
+            community. By analyzing the issue through different lenses,
+            we understand how each contributes to preserving our culture
+            and traditions.
+          </p>
 
-          <p>Through anthropology, we understand the cultural meanings behind each belief or superstition. Through sociology, we look at how these beliefs are passed down from one generation to another through relatives and communities. Lastly, through the lens of politics, we understand the role of laws in ensuring and preserving our cultural heritage for future generations.</p>
+          <p>
+            Through anthropology, we understand the cultural meanings
+            behind each belief or superstition. Through sociology,
+            we look at how these beliefs are passed down from one
+            generation to another through relatives and communities.
+            Lastly, through the lens of politics, we understand the
+            role of laws in ensuring and preserving our cultural
+            heritage for future generations.
+          </p>
 
-          <p>Through this activity, we realized that superstitions and beliefs are not just about good omens and bad luck, but rather a reflection of a country’s culture, traditions, and values that have been passed down by older generations. As the younger generation, we have the responsibility to continue to understand and preserve these traditions.</p>
+          <p>
+            Through this activity, we realized that superstitions and
+            beliefs are not just about good omens and bad luck, but
+            rather a reflection of a country’s culture, traditions,
+            and values that have been passed down by older generations.
+            As the younger generation, we have the responsibility to
+            continue to understand and preserve these traditions.
+          </p>
         </div>
 
         <div class="closing-mark">THE ARCHIVE REMAINS OPEN.</div>
       </div>
     </section>
+
+    <!-- REFERENCES -->
+    <section id="references" class="references-section">
+      <div class="content-wrap fade-up">
+
+        <div class="number">VI. SOURCES &amp; DOCUMENTATION</div>
+
+        <h2>References</h2>
+
+        <p class="section-intro">
+          The following sources were used to support the information
+          and discussions presented in this digital archive.
+        </p>
+
+        <div class="references-list">
+
+          <div class="reference-item">
+            <p>
+              BATASnatin Lexitary. (n.d.).
+              <em>RA 10066 (National Cultural Heritage Act) explained:
+              Protecting Philippine history.</em>
+              <a
+                href="https://app.batasnatin.com/explainers/ra-10066-national-cultural-heritage-act-explained-protecting-philippine-history"
+                target="_blank"
+                rel="noopener noreferrer">
+                https://app.batasnatin.com/explainers/ra-10066-national-cultural-heritage-act-explained-protecting-philippine-history
+              </a>
+            </p>
+          </div>
+
+          <div class="reference-item">
+            <p>
+              Government of the Philippines. (1997, October 29).
+              <em>Republic Act No. 8371.</em>
+              Official Gazette of the Republic of the Philippines.
+              <a
+                href="https://www.officialgazette.gov.ph/1997/10/29/republic-act-no-8371/"
+                target="_blank"
+                rel="noopener noreferrer">
+                https://www.officialgazette.gov.ph/1997/10/29/republic-act-no-8371/
+              </a>
+            </p>
+          </div>
+
+          <div class="reference-item">
+            <p>
+              SBS Language. (2021, June 24).
+              <em>#YouthSpeaks: Do superstitions still matter in this age?</em>
+              <a
+                href="https://www.sbs.com.au/language/filipino/en/podcast-episode/youthspeaks-do-superstitions-still-matter-in-this-age/5bwjrazzr"
+                target="_blank"
+                rel="noopener noreferrer">
+                https://www.sbs.com.au/language/filipino/en/podcast-episode/youthspeaks-do-superstitions-still-matter-in-this-age/5bwjrazzr
+              </a>
+            </p>
+          </div>
+
+          <div class="reference-item">
+            <p>
+              <em>Superstition.</em> (2026).
+              Cambridge Dictionary.
+              <a
+                href="https://dictionary.cambridge.org/us/dictionary/english/superstition"
+                target="_blank"
+                rel="noopener noreferrer">
+                https://dictionary.cambridge.org/us/dictionary/english/superstition
+              </a>
+            </p>
+          </div>
+
+        </div>
+
+        <div class="closing-mark">END OF ARCHIVE RECORDS.</div>
+
+      </div>
+    </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <span>THE FORBIDDEN ARCHIVE · FILIPINO SUPERSTITIONS</span>
     <span>AN EDUCATIONAL CULTURAL COLLECTION</span>
@@ -756,7 +1063,9 @@
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll(".fade-up").forEach(el => revealObserver.observe(el));
+    document.querySelectorAll(".fade-up").forEach(el => {
+      revealObserver.observe(el);
+    });
 
     // Highlight the matching sidebar link while scrolling.
     const sections = document.querySelectorAll("main section[id]");
@@ -766,13 +1075,18 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           navLinks.forEach(link => {
-            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+            link.classList.toggle(
+              "active",
+              link.getAttribute("href") === "#" + entry.target.id
+            );
           });
         }
       });
     }, { rootMargin: "-35% 0px -55% 0px" });
 
-    sections.forEach(section => sectionObserver.observe(section));
+    sections.forEach(section => {
+      sectionObserver.observe(section);
+    });
 
     // Hide missing videos without affecting the belief images.
     document.querySelectorAll("video").forEach(video => {
@@ -781,5 +1095,6 @@
       });
     });
   </script>
+
 </body>
 </html>
